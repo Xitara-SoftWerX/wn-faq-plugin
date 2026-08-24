@@ -1,13 +1,15 @@
-<?php namespace Xitara\Faq\Components;
+<?php
+
+namespace Xitara\Faq\Components;
 
 use Cms\Classes\ComponentBase;
-use Lang;
+use Illuminate\Support\Facades\Lang;
 use Xitara\Faq\Models\Faq;
 use Xitara\Faq\Models\Groups;
 
 class FaqList extends ComponentBase
 {
-    public function componentDetails()
+    public function componentDetails(): array
     {
         return [
             'name' => 'FAQ-Liste',
@@ -15,7 +17,7 @@ class FaqList extends ComponentBase
         ];
     }
 
-    public function defineProperties()
+    public function defineProperties(): array
     {
         return [
             'group' => [
@@ -27,31 +29,25 @@ class FaqList extends ComponentBase
         ];
     }
 
-    public function getGroupOptions()
+    public function getGroupOptions(): array
     {
-        $groups = Groups::select('id', 'name')->orderBy('name')->get();
-
-        $groupList = [
+        return [
             'all' => Lang::get('xitara.faq::lang.groups.all'),
-        ];
-
-        foreach ($groups as $group) {
-            $groupList[$group->attributes['id']] = $group->attributes['name'];
-        }
-
-        return $groupList;
+        ] + Groups::query()->orderBy('name')->pluck('name', 'id')->all();
     }
 
-    public function onRender()
+    public function onRender(): void
     {
-        $query = Faq::where('active', 1)
-            ->orderBy('sort_order');
+        $query = Faq::query()->where('active', true)->orderBy('sort_order');
 
-        if ($this->property('group') == 'all') {
-            $groups = Groups::where('is_all', 1)->lists('name', 'id');
-            $query->whereRaw('(`group_id`=' . join(' OR `group_id`=', array_keys($groups)) . ')');
+        $group = $this->property('group');
+
+        if ($group === 'all') {
+            $groupIds = Groups::query()->where('is_all', true)->pluck('id');
+
+            $query->whereIn('group_id', $groupIds);
         } else {
-            $query->where('group_id', '=', $this->property('group'));
+            $query->where('group_id', $group);
         }
 
         $this->page['faqList'] = $query->get();

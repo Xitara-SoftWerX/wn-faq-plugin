@@ -1,14 +1,19 @@
-<?php namespace Xitara\Faq\Models;
+<?php
 
-use Model;
+namespace Xitara\Faq\Models;
+
+use System\Models\File;
+use Winter\Storm\Database\Model;
+use Winter\Storm\Database\Traits\Sortable;
+use Winter\Storm\Database\Traits\Validation;
 
 /**
- * Faq Model
+ * FAQ model.
  */
 class Faq extends Model
 {
-    use \October\Rain\Database\Traits\Validation;
-    use \October\Rain\Database\Traits\Sortable;
+    use Sortable;
+    use Validation;
 
     /**
      * @var string The database table used by the model.
@@ -35,23 +40,11 @@ class Faq extends Model
     /**
      * @var array Relations
      */
-    public $hasOne = [];
-    public $hasMany = [];
     public $belongsTo = [
-        'group' => [
-            'Xitara\Faq\Models\Groups',
-        ],
+        'group' => [Groups::class],
     ];
-    public $belongsToMany = [];
-    public $morphTo = [];
-    public $morphOne = [];
-    public $morphMany = [];
-    public $attachOne = [];
+
     public $attachMany = [
-        'images' => [
-            'System\Models\File',
-            'delete' => true,
-            'public' => true,
-        ],
+        'images' => [File::class, 'delete' => true, 'public' => true],
     ];
 }

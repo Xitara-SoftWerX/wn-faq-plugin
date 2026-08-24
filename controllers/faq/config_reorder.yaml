@@ -1,4 +1,4 @@
-title: 'xitara.faqs::lang.faq.reorder_title'
+title: 'xitara.faq::lang.faq.reorder_title'
 nameFrom: question
 modelClass: Xitara\Faq\Models\Faq
 toolbar:

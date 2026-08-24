@@ -1,4 +1,6 @@
-<?php return [
+<?php
+
+return [
     'plugin' => [
         'name' => 'PaidMedia FAQs',
         'description' => 'FAQ-Liste mit Gruppierungsmöglichkeit',
@@ -9,6 +11,12 @@
         'groups' => 'Gruppenverwaltung',
     ],
     'faq' => [
+        'new' => 'Neue FAQ',
+        'label' => 'FAQ',
+        'create_title' => 'FAQ anlegen',
+        'update_title' => 'FAQ bearbeiten',
+        'preview_title' => 'FAQ-Vorschau',
+        'list_title' => 'FAQs verwalten',
         'id' => 'ID',
         'name' => 'Name',
         'description' => 'Beschreibung',
@@ -16,16 +24,40 @@
         'answer' => 'Antwort',
         'group' => 'Gruppe',
         'active' => 'Aktiv',
-        'created_at' => 'angelegt',
-        'updated_at' => 'letztes Update',
+        'created_at' => 'Angelegt',
+        'updated_at' => 'Letzte Änderung',
         'reorder_title' => 'Reihenfolge ändern',
+    ],
+    'faqs' => [
+        'delete_selected_confirm' => 'Ausgewählte FAQs löschen?',
+        'menu_label' => 'FAQs',
+        'return_to_list' => 'Zurück zur FAQ-Liste',
+        'delete_confirm' => 'Diese FAQ wirklich löschen?',
+        'delete_selected_success' => 'Die ausgewählten FAQs wurden gelöscht.',
+        'delete_selected_empty' => 'Es wurden keine FAQs zum Löschen ausgewählt.',
+    ],
+    'group' => [
+        'new' => 'Neue Gruppe',
+        'label' => 'Gruppe',
+        'create_title' => 'Gruppe anlegen',
+        'update_title' => 'Gruppe bearbeiten',
+        'preview_title' => 'Gruppenvorschau',
+        'list_title' => 'Gruppen verwalten',
     ],
     'groups' => [
         'placeholder' => 'Gruppe auswählen',
-        'all' => 'alle',
+        'all' => 'Alle',
         'label' => 'Gruppe',
+        'list_title' => 'Gruppen verwalten',
+        'include_in_all' => 'Bei der Auswahl „Alle“ anzeigen',
+        'delete_selected_confirm' => 'Ausgewählte Gruppen löschen?',
+        'menu_label' => 'Gruppen',
+        'return_to_list' => 'Zurück zur Gruppenliste',
+        'delete_confirm' => 'Diese Gruppe wirklich löschen?',
+        'delete_selected_success' => 'Die ausgewählten Gruppen wurden gelöscht.',
+        'delete_selected_empty' => 'Es wurden keine Gruppen zum Löschen ausgewählt.',
     ],
     'description' => [
-        'group' => 'Gruppe der FAQs die angezeigt werden soll.',
+        'group' => 'Gruppe der FAQs, die angezeigt werden soll.',
     ],
 ];

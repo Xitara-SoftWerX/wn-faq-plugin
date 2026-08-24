@@ -16,16 +16,16 @@ defaultRedirect: xitara/faq/groups
 
 # Create page
 create:
-    # title: xitara.faq::lang.group.create_title
+    title: xitara.faq::lang.group.create_title
     redirect: xitara/faq/groups/update/:id
     redirectClose: xitara/faq/groups
 
 # Update page
 update:
-    # title: xitara.faq::lang.group.update_title
+    title: xitara.faq::lang.group.update_title
     redirect: xitara/faq/groups
     redirectClose: xitara/faq/groups
 
 # Preview page
 preview:
-    # title: xitara.faq::lang.group.preview_title
+    title: xitara.faq::lang.group.preview_title

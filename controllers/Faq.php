@@ -1,17 +1,17 @@
-<?php namespace Xitara\Faq\Controllers;
+<?php
 
-use BackendMenu;
+namespace Xitara\Faq\Controllers;
+
 use Backend\Classes\Controller;
-use Log;
+use Backend\Facades\BackendMenu;
+use Winter\Storm\Database\Builder;
 
 /**
- * Faq Back-end Controller
+ * FAQ backend controller.
  */
 class Faq extends Controller
 {
-    public $requiredPermissions = [
-        'xitara.faq.faq',
-    ];
+    public $requiredPermissions = ['xitara.faq.faq'];
 
     public $implement = [
         'Backend.Behaviors.FormController',
@@ -30,27 +30,20 @@ class Faq extends Controller
         BackendMenu::setContext('Xitara.Faq', 'faq', 'faq.faq');
     }
 
-    // public function index()
-    // {
-
-    // $this->asExtension('ListController')->index();
-    // }
-
-    public function listExtendQuery($query)
+    public function listExtendQuery(Builder $query): void
     {
         if (!$this->user->hasAccess(['xitara.faq.howto'])) {
-            Log::debug(__METHOD__);
             $query->where('group_id', '<>', 10);
         }
     }
 
-    public function create(Int $groupId = null)
+    public function create(?int $groupId = null): void
     {
         $this->vars['howto'] = $groupId;
         $this->asExtension('FormController')->create();
     }
 
-    public function onReorder()
+    public function onReorder(): void
     {
         $this->asExtension('ReorderController')->onReorder();
     }

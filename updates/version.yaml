@@ -2,3 +2,6 @@
     - First version of Faq
     - create_groups_table.php
     - create_faqs_table.php
+1.1.0:
+    - Update the plugin for current Winter CMS and add the missing group flag
+    - add_is_all_to_groups_table.php

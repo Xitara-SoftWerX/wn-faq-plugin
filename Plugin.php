@@ -1,104 +1,83 @@
-<?php namespace Xitara\Faq;
+<?php
 
-use App;
-use Backend;
-use BackendMenu;
-use Event;
-use Log;
+namespace Xitara\Faq;
+
+use Backend\Facades\Backend;
+use Backend\Facades\BackendMenu;
+use Illuminate\Support\Facades\App;
+use ReflectionObject;
 use System\Classes\PluginBase;
-use Xitara\Core\Plugin as Core;
+use Winter\Storm\Support\Facades\Event;
+use Xitara\Nexus\Plugin as NexusPlugin;
 
 /**
- * Faq Plugin Information File
+ * FAQ plugin registration.
  */
 class Plugin extends PluginBase
 {
     /**
      * @var array Plugin dependencies
      */
-    public $require = ['Xitara.Core'];
+    public $require = ['Xitara.Nexus'];
 
     /**
      * Returns information about this plugin.
-     *
-     * @return array
      */
-    public function pluginDetails()
+    public function pluginDetails(): array
     {
         return [
             'name' => 'xitara.faq::lang.plugin.name',
             'description' => 'xitara.faq::lang.plugin.description',
             'author' => 'Xitara Websolution',
             'homepage' => 'https://xitara.net',
+            'icon' => 'icon-question-circle',
         ];
     }
 
     /**
-     * Register method, called when the plugin is first registered.
-     *
-     * @return void
+     * Registers the Nexus backend sidebar for this plugin.
      */
-    public function register()
+    public function register(): void
     {
         BackendMenu::registerContextSidenavPartial(
             'Xitara.Faq',
             'faq',
-            '$/xitara/core/partials/_sidebar.htm'
+            '$/xitara/nexus/partials/_sidebar.htm',
         );
     }
 
     /**
-     * Boot method, called right before the request route.
-     *
-     * @return array
+     * Connects the plugin's backend context to the Nexus menu.
      */
-    public function boot()
+    public function boot(): void
     {
-        /**
-         * Check if we are currently in backend module.
-         */
         if (!App::runningInBackend()) {
             return;
         }
 
-        /**
-         * add items to sidemenu
-         */
-        // PMCore::getSideMenu('Xitara.Faq', 'faq');
-        Core::getSideMenu('Xitara.Faq', 'faq');
+        Event::listen('backend.page.beforeDisplay', function ($controller): void {
+            $namespace = (new ReflectionObject($controller))->getNamespaceName();
 
-        Event::listen('backend.list.extendQuery', function ($widget, $query) {
-            Log::debug(__METHOD__);
-            if ($widget->model instanceof \Foo\Bar\Models\Item) {
-                // Only backend users who are not super user
-                if (Auth::getUser()->isSuperUser()) {
-                    return;
-                }
-
-                $allowed = Auth::getUser()->allowedItems->lists('id');
-                $query->whereIn('id', $allowed);
+            if ($namespace === 'Xitara\Faq\Controllers') {
+                NexusPlugin::getSideMenu('Xitara.Faq', 'faq');
             }
         });
     }
 
     /**
-     * Registers any front-end components implemented in this plugin.
-     *
-     * @return array
+     * Registers frontend components provided by this plugin.
      */
-    public function registerComponents()
+    public function registerComponents(): array
     {
         return [
-            'Xitara\Faq\Components\FaqList' => 'faqList',
+            \Xitara\Faq\Components\FaqList::class => 'faqList',
         ];
     }
 
     /**
-     * Registers any back-end permissions used by this plugin.
-     *
-     * @return array
+     * Registers backend permissions provided by this plugin.
      */
-    public function registerPermissions()
+    public function registerPermissions(): array
     {
         return [
             'xitara.faq.faq' => [
@@ -120,64 +99,49 @@ class Plugin extends PluginBase
     }
 
     /**
-     * Registers back-end navigation items for this plugin.
-     *
-     * @return array
+     * Registers the backend navigation source consumed by Nexus.
      */
-    public function registerNavigation()
+    public function registerNavigation(): array
     {
         return [
             'faq' => [
-                'label' => 'xitara.faq::lang.plugin.name',
+                'label' => 'xitara.faq::lang.plugin.name::hidden',
                 'url' => Backend::url('xitara/faq/faq'),
-                'icon' => 'icon-leaf',
+                'icon' => 'icon-question-circle',
                 'permissions' => ['xitara.faq.*'],
                 'order' => 500,
-                'hidden' => true,
-            ],
-            'howto' => [
-                'label' => 'xitara.faq::lang.plugin.name',
-                'url' => Backend::url('xitara/faq/faq'),
-                'icon' => 'icon-leaf',
-                'permissions' => ['xitara.faq.howto'],
-                'order' => 500,
-                'hidden' => true,
             ],
         ];
     }
 
     /**
-     * mainmenu
-     * @autor   mburghammer
-     * @date    Sa 14 Jul 2018 13:04:40 CEST
-     *
-     * @see Xitara\Core::getSideMenu
-     *
-     * @version 0.0.1
-     * @since   0.0.1
-     * @return  array                   sidemenu-data
+     * Provides the legacy menu contribution format supported by Nexus.
      */
-    public static function injectSideMenu()
+    public static function injectSideMenu(): array
     {
-        $menu = [
+        $order = NexusPlugin::getMenuOrder('xitara.faq');
+
+        return [
             'faq.faq' => [
-                'group' => 'xitara.faq::lang.submenu.name',
                 'label' => 'xitara.faq::lang.submenu.faqs',
                 'url' => Backend::url('xitara/faq/faq'),
-                'icon' => 'icon-archive',
+                'icon' => 'icon-question-circle',
                 'permissions' => ['xitara.faq.faq'],
-                'order' => 1400,
+                'attributes' => [
+                    'group' => 'xitara.faq::lang.submenu.name',
+                ],
+                'order' => $order,
             ],
             'faq.groups' => [
-                'group' => 'xitara.faq::lang.submenu.name',
                 'label' => 'xitara.faq::lang.submenu.groups',
                 'url' => Backend::url('xitara/faq/groups'),
-                'icon' => 'icon-archive',
+                'icon' => 'icon-folder-open',
                 'permissions' => ['xitara.faq.group'],
-                'order' => 1401,
+                'attributes' => [
+                    'group' => 'xitara.faq::lang.submenu.name',
+                ],
+                'order' => $order + 1,
             ],
         ];
-
-        return $menu;
     }
 }

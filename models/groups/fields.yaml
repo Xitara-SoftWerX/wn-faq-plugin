@@ -9,7 +9,7 @@ fields:
         span: full
         type: richeditor
     is_all:
-        label: 'Anzeigen in Komponente bei Einstellung "Alle"'
+        label: 'xitara.faq::lang.groups.include_in_all'
         span: auto
         type: switch
         default: 1
